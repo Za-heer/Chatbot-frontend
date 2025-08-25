@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Updated color tokens to match modern AI chat design brief */
+  --background: 31 41 55; /* #1f2937 */
+  --foreground: 255 255 255; /* #ffffff */
+  --card: 45 55 72; /* #2d3748 */
+  --card-foreground: 255 255 255; /* #ffffff */
+  --popover: 45 55 72; /* #2d3748 */
+  --popover-foreground: 255 255 255; /* #ffffff */
+  --primary: 139 92 246; /* #8b5cf6 */
+  --primary-foreground: 255 255 255; /* #ffffff */
+  --secondary: 107 114 128; /* #6b7280 */
+  --secondary-foreground: 255 255 255; /* #ffffff */
+  --muted: 71 85 105; /* #475569 */
+  --muted-foreground: 255 255 255; /* #ffffff */
+  --accent: 16 185 129; /* #10b981 */
+  --accent-foreground: 255 255 255; /* #ffffff */
+  --destructive: 229 62 62; /* #e53e3e */
+  --destructive-foreground: 255 255 255; /* #ffffff */
+  --border: 75 85 99; /* #4b5563 */
+  --input: 45 55 72; /* #2d3748 */
+  --ring: 139 92 246; /* #8b5cf6 */
+  --radius: 0.5rem;
+}
+
+.dark {
+  /* Updated dark mode tokens for consistency */
+  --background: 15 23 42; /* #0f172a */
+  --foreground: 248 250 252; /* #f8fafc */
+  --card: 30 41 59; /* #1e293b */
+  --card-foreground: 248 250 252; /* #f8fafc */
+  --popover: 30 41 59; /* #1e293b */
+  --popover-foreground: 248 250 252; /* #f8fafc */
+  --primary: 168 85 247; /* #a855f7 */
+  --primary-foreground: 255 255 255; /* #ffffff */
+  --secondary: 100 116 139; /* #64748b */
+  --secondary-foreground: 248 250 252; /* #f8fafc */
+  --muted: 51 65 85; /* #334155 */
+  --muted-foreground: 203 213 225; /* #cbd5e1 */
+  --accent: 5 150 105; /* #059669 */
+  --accent-foreground: 255 255 255; /* #ffffff */
+  --destructive: 220 38 38; /* #dc2626 */
+  --destructive-foreground: 255 255 255; /* #ffffff */
+  --border: 71 85 105; /* #475569 */
+  --input: 30 41 59; /* #1e293b */
+  --ring: 168 85 247; /* #a855f7 */
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Added custom animations for chat interface */
+@keyframes messageSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-10px);
+  }
+}
+
+.message-slide-in {
+  animation: messageSlideIn 0.3s ease-out;
+}
+
+.typing-indicator {
+  animation: typing 1.4s infinite ease-in-out;
+}
+
+.typing-indicator:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-indicator:nth-child(3) {
+  animation-delay: 0.4s;
+}
